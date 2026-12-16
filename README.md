@@ -91,7 +91,7 @@ Spring Boot 3.3.1 parent, plus:
 - Lombok
 - commons-lang3
 - spring-boot-devtools
-- spring-boot-starter-test, JUnit Jupiter 5.10.2, AssertJ 3.22.0
+- spring-boot-starter-test, JUnit Jupiter 5.10.2, AssertJ 3.27.7
 
 ## Status
 In progress. Next: employee management pages.
