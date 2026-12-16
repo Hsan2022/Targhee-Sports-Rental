@@ -66,7 +66,7 @@ Then open http://localhost:8080
 
 ### Example scenarios
 - **Create an account:** go to `/account/create-account`
-- **Search:** use the search page to find products by name
+- **Search:** use the search page to find products by name or product code
 - **Shop:** add a product to the cart, review the cart, remove items, and check out
 - **Admin:** log in as an admin and open `/admin/dashboard` or `/product/create`
 
