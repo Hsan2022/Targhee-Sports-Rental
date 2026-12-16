@@ -1,82 +1,97 @@
 # Targhee Sports Rental
 
-1. [Introduction](#introduction)
+Training project: a web store for renting ski and sports equipment, built with Java and Spring Boot.
+
+1. [Overview](#overview)
 2. [Features](#features)
 3. [Architecture](#architecture)
 4. [Setup](#setup)
    - [Prerequisites](#prerequisites)
    - [Installation](#installation)
-   - [Database Setup](#database-setup)
+   - [Database setup](#database-setup)
 5. [Usage](#usage)
-   - [Running the Application](#running-the-application)
-6. [Example Scenarios](#example-scenarios)
-7. [Tests](#tests)
-8. [Dependencies](#dependencies)
-
+   - [Running the application](#running-the-application)
+   - [Example scenarios](#example-scenarios)
+6. [Tests](#tests)
+7. [Dependencies](#dependencies)
+8. [Status](#status)
 
 ## Overview
-
-The Targhee Sports Rental application is designed to manage sports equipment rentals. A user can search/retrieve products from the database, add to cart and checkout orders. An admin user can add, delete and update products as well as add, create and update employees.
+The Targhee Sports Rental application manages sports equipment rentals. Users can create an account, search products, add them to a cart and check out. Admin users can create and edit products.
 
 ## Features
+- Create an account and log in (Spring Security)
+- Search products
+- Add products to a cart, remove them, and check out
+- Admin dashboard and a form to create or edit products
+- Custom 404 and 500 error pages
+- Data stored in MySQL: users, roles, products, orders and order details
 
-- **src/main/java**: Contains the main application code, including entity classes and DAOs.
-- **src/main/resources**: Configuration files and other resources.
-- **User Authentication**: Students can authenticate using their email and password.
-- **Course Management**: Students can view available courses and register for them.
-- **Data Persistence**: Utilizes MySQL database for storing product, user and order information.
-- **src/test/java**: Contains integration tests for DAOs.
-    - `OrderDAOTest`: Tests the `OrderDAO` for retrieving `Order` entities.
-    - `OrderDetailsDAOTest`: Tests the `OrderDetailsDAO` for retrieving `OrderDetail` entities.
-    - `ProductDAOTest`: Tests the `ProductDAO` for retrieving `Product` entities.
+## Architecture
+The project follows the MVC pattern:
 
- ## Architecture
+- **Views:** JSP pages in `src/main/webapp/WEB-INF/jsp/`
+- **Controllers:** `src/main/java/.../controller/` (Index, Login, Product, Order, OrderDetail, Admin, Error)
+- **Service layer:** `UserService` for account creation
+- **Data access layer:** DAOs in `database/dao/` using Spring Data JPA
+- **Entities:** `User`, `UserRole`, `Product`, `Order`, `OrderDetail` in `database/entity/`
+- **Security:** `config/SpringSecurity.java` and `security/`. Admin, order and employee pages require login.
 
-The project follows a MVC pattern:
+## Setup
 
-Presentation Layer
-  -> Views
-  -> ViewModels  
-  -> Controllers 
-
-Service Layer
-  -> Includes business logic
-  -> Uses data access interfaces
-
-Data Access Layer (DAOs)
-  -> Contracts (interfaces) for persistent storage
-  -> Interface implementations
-
-Entities
-  -> POCO/ POJO that represent data
-
-- **Presentation Layer**: CLI interface (`Main.java`) for user interaction.
-- **Service Layer**: Business logic encapsulated in `StudentService.java` and `CourseService.java`.
-- **Data Access Layer**: Uses Hibernate for interacting with the MySQL database (`Student.java`, `Course.java`).
-
-## Prerequisites
-
+### Prerequisites
 - Java 17 or higher
-- Maven or Gradle (for dependency management)
-- A relational database (e.g., H2, PostgreSQL) configured in your application properties
+- Maven (or the included Maven wrapper)
+- MySQL
+
+### Installation
+```
+git clone https://github.com/Hsan2022/Targhee-Sports-Rental.git
+cd Targhee-Sports-Rental
+./mvnw clean install
+```
+
+### Database setup
+1. Create a MySQL database named `case_study`.
+2. Create the tables for users, user roles, products, orders and order details (the app validates the schema at startup).
+3. Set your MySQL username and password in `src/main/resources/application.properties`.
+
+## Usage
+
+### Running the application
+```
+./mvnw spring-boot:run
+```
+Then open http://localhost:8080
+
+### Example scenarios
+- **Create an account:** go to `/account/create-account`
+- **Search:** use the search page to find products by name
+- **Shop:** add a product to the cart, review the cart, remove items, and check out
+- **Admin:** log in as an admin and open `/admin/dashboard` or `/product/create`
+
+## Tests
+Integration tests in `src/test/java` cover the DAOs:
+- `OrderDAOTest`: tests the OrderDAO for retrieving Order entities
+- `OrderDetailsDAOTest`: tests the OrderDetailsDAO for retrieving OrderDetail entities
+- `ProductDAOTest`: tests the ProductDAO for retrieving Product entities
+
+Run them with:
+```
+./mvnw test
+```
 
 ## Dependencies
+Spring Boot 3.3.1 parent, plus:
+- spring-boot-starter-web, spring-boot-starter-data-jpa
+- spring-boot-starter-security, spring-security-taglibs
+- spring-boot-starter-validation
+- tomcat-embed-jasper and Jakarta JSTL (JSP views)
+- mysql-connector-j
+- Lombok
+- commons-lang3
+- spring-boot-devtools
+- spring-boot-starter-test, JUnit Jupiter 5.10.2, AssertJ 3.22.0
 
-Make sure build configuration includes the necessary dependencies:
-
-**Maven (`pom.xml`):**
-
-```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-data-jpa</artifactId>
-</dependency>
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-test</artifactId>
-    <scope>test</scope>
-</dependency>
-
-
-
-
+## Status
+In progress. Next: employee management pages.
